@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FARAJENDA — Politique de confidentialité</title>
+  <meta name="description" content="Découvrez comment FARAJENDA traite les renseignements de rendez-vous, les autorisations de calendrier et la confidentialité.">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="/">APPTO<span style="color:#70e3d8">STARTUP</span></a>
+  <div class="navright">
+    <a class="lang" href="/farajenda/en/privacy/">EN</a>
+    <a class="btn" href="mailto:yfaraj@hotmail.co.uk">Contact ↗</a>
+  </div>
+</header>
+
+<main class="wrap legal">
+  <div class="eyebrow">FARAJENDA · PRIVACY / CONFIDENTIALITÉ</div>
+  <h1>Politique de confidentialité</h1>
+  <p>La présente politique explique comment AppToStartup traite les renseignements personnels lorsque vous utilisez FARAJENDA, une application mobile conçue pour transformer les renseignements de rendez-vous que vous choisissez de partager en événements de calendrier.</p>
+  <div class="meta">Dernière mise à jour : 17 décembre 2026</div>
+
+  <div class="warning">
+    Cette politique décrit la mise en œuvre actuelle examinée pendant le développement. Certains éléments, notamment la configuration de la version finale, les renseignements fournis à Apple et toute future intégration de services, doivent être vérifiés avant la publication. Les fonctionnalités peuvent évoluer et la présente politique sera mise à jour au besoin.
+  </div>
+
+  <nav class="toc">
+    <strong>Dans cette page</strong>
+    <a href="#s0">Qui est responsable?</a>
+    <a href="#s1">Renseignements traités</a>
+    <a href="#s2">Traitement des renseignements</a>
+    <a href="#s3">Transfert temporaire chiffré</a>
+    <a href="#s4">Accès au calendrier</a>
+    <a href="#s5">Abonnements Apple</a>
+    <a href="#s6">Communication et fournisseurs</a>
+    <a href="#s7">Conservation et sécurité</a>
+    <a href="#s8">Vos droits</a>
+    <a href="#s9">Enfants et âge</a>
+    <a href="#s10">Modifications et contact</a>
+  </nav>
+
+  <section id="s0">
+    <h2>1. Qui est responsable?</h2>
+    <p><strong>Organisation responsable :</strong> AppToStartup, l'exploitant de FARAJENDA.</p>
+    <p><strong>Responsable de la protection des renseignements personnels :</strong> la personne désignée par AppToStartup comme responsable de la protection des renseignements personnels.</p>
+    <p><strong>Coordonnées :</strong> <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a></p>
+    <p>Pour toute question, demande d'accès ou de rectification, ou plainte concernant la confidentialité, veuillez communiquer avec nous à cette adresse.</p>
+  </section>
+
+  <section id="s1">
+    <h2>2. Renseignements traités par FARAJENDA</h2>
+    <p>Selon votre utilisation de l'application, FARAJENDA peut traiter les renseignements suivants :</p>
+    <ul>
+      <li><strong>Contenu partagé concernant un rendez-vous :</strong> texte ou renseignements que vous partagez volontairement avec FARAJENDA au moyen de l'interface de partage d'iOS.</li>
+      <li><strong>Détails du rendez-vous :</strong> renseignements extraits du contenu partagé ou saisis ou modifiés par vous, notamment le titre, la date, l'heure, la durée et le lieu.</li>
+      <li><strong>Renseignements du calendrier :</strong> renseignements nécessaires à la vérification des événements existants lorsque vous accordez un accès complet, ou à la création d'un événement lorsque vous accordez l'autorisation d'écriture requise.</li>
+      <li><strong>Préférences et compteurs d'utilisation :</strong> certains paramètres et renseignements d'utilisation conservés localement pour faire fonctionner des fonctionnalités, notamment le suivi de l'utilisation des extractions gratuites.</li>
+      <li><strong>Achats :</strong> renseignements sur les produits d'abonnement et les transactions traités au moyen du système d'achats intégrés d'Apple.</li>
+      <li><strong>Communications de soutien :</strong> renseignements que vous choisissez de fournir lorsque vous communiquez avec nous.</li>
+    </ul>
+    <p>Le contenu d'un rendez-vous peut révéler des renseignements personnels ou sensibles, par exemple un rendez-vous médical, un engagement professionnel ou un lieu personnel. Ne partagez que les renseignements que vous souhaitez faire traiter par l'application.</p>
+  </section>
+
+  <section id="s2">
+    <h2>3. Comment les renseignements sont traités</h2>
+    <p>FARAJENDA est conçu autour du traitement des rendez-vous directement sur l'appareil. Sa mise en œuvre actuelle comprend des composants locaux d'extraction et d'analyse et ne nécessite pas de compte utilisateur FARAJENDA ni de serveur d'abonnement exploité par AppToStartup.</p>
+    <p>Notre examen du code source de la phase 40 n'a pas révélé d'appels réseau courants de l'application, tels que URLSession ou URLRequest, dans les fichiers Swift examinés. Cela ne garantit toutefois pas qu'aucun renseignement ne puisse être transmis par iOS, les services Apple, les fournisseurs de calendrier, de futures intégrations ou des composants qui n'ont pas été couverts par cet examen.</p>
+    <p>Nous mettrons à jour la présente politique si l'application commence à transmettre du contenu de rendez-vous ou d'autres renseignements personnels à un serveur ou à un service externe aux fins de traitement.</p>
+  </section>
+
+  <section id="s3">
+    <h2>4. Transfert temporaire chiffré</h2>
+    <p>Lorsque vous partagez du contenu à partir d'une autre application, FARAJENDA peut le transférer temporairement entre son extension de partage et son application principale au moyen d'un conteneur Apple App Group.</p>
+    <p>La mise en œuvre examinée :</p>
+    <ul>
+      <li>Chiffre le contenu temporaire au moyen de l'algorithme AES-256-GCM.</li>
+      <li>Conserve la clé de chiffrement dans le trousseau d'Apple (Keychain), avec une accessibilité limitée à cet appareil lorsque celui-ci est déverrouillé.</li>
+      <li>Enregistre le contenu chiffré dans le conteneur partagé plutôt que le texte en clair.</li>
+      <li>Limite à 24 heures l'âge maximal accepté pour un transfert en attente.</li>
+      <li>Supprime le transfert en attente après son traitement ou son abandon explicite et nettoie les fichiers expirés ou laissés à la suite d'une interruption.</li>
+    </ul>
+    <p>Ce transfert temporaire vise à préserver le travail lorsque l'application ou son extension est interrompue. Cela ne signifie pas que tous les renseignements traités par l'application sont conservés ou supprimés de la même manière.</p>
+  </section>
+
+  <section id="s4">
+    <h2>5. Accès au calendrier et renseignements associés</h2>
+    <p>FARAJENDA utilise le cadre EventKit d'Apple pour interagir avec le calendrier de votre appareil.</p>
+    <p><strong>Accès complet au calendrier :</strong> il peut être demandé lorsqu'une fonctionnalité doit examiner les événements existants, notamment pour détecter les doublons. Les renseignements du calendrier sont utilisés sur l'appareil pour l'opération concernée.</p>
+    <p><strong>Accès en écriture seulement :</strong> il peut suffire pour ajouter un événement sur les versions d'iOS compatibles, mais ne permet pas d'examiner les événements existants ni d'effectuer les mêmes vérifications de doublons.</p>
+    <p>Vous pouvez décider d'accorder ou non ces autorisations. Si une autorisation est refusée ou indisponible, certaines fonctionnalités du calendrier peuvent demeurer inutilisables jusqu'à ce que vous modifiiez les réglages de votre appareil.</p>
+    <p>Lors de l'enregistrement d'un événement, le composant de publication du calendrier examiné permet d'inscrire un titre révisé par l'utilisateur et un lieu facultatif également révisé par l'utilisateur. Il laisse explicitement vides les champs Notes et URL du calendrier. Vous pouvez examiner et modifier les renseignements avant de confirmer l'événement.</p>
+    <p>Après l'enregistrement, le compte de calendrier configuré sur votre appareil peut synchroniser l'événement avec son fournisseur, par exemple Apple, Google ou Microsoft. Les pratiques et politiques de confidentialité de ce fournisseur s'appliquent aux renseignements qu'il reçoit.</p>
+  </section>
+
+  <section id="s5">
+    <h2>6. Abonnements et achats Apple</h2>
+    <p>FARAJENDA utilise le cadre StoreKit 2 d'Apple pour ses abonnements mensuels et annuels.</p>
+    <p>Apple traite les achats, la vérification des transactions, l'état des abonnements et la restauration des achats au moyen de ses services. La gestion des abonnements s'effectue également par l'intermédiaire d'Apple.</p>
+    <p>Dans la mise en œuvre examinée, AppToStartup n'exploite ni compte d'abonnement FARAJENDA distinct ni serveur d'abonnement. Le code d'abonnement examiné ne reçoit ni ne conserve le mot de passe de votre compte Apple ni les renseignements complets de votre carte de paiement.</p>
+    <p>Le traitement des renseignements d'achat et de paiement par Apple est régi par la politique de confidentialité et les conditions d'Apple. Les prix, périodes de renouvellement et modalités d'annulation sont présentés dans l'interface d'achat d'Apple et régis par les conditions applicables de l'App Store.</p>
+  </section>
+
+  <section id="s6">
+    <h2>7. Communication et fournisseurs de services</h2>
+    <p>AppToStartup ne vend pas de renseignements personnels.</p>
+    <p>Des tiers peuvent traiter des renseignements lorsque cela est nécessaire aux services que vous utilisez ou autorisez, notamment :</p>
+    <ul>
+      <li><strong>Apple :</strong> fonctionnalités d'iOS, trousseau, autorisations de calendrier, achats StoreKit et gestion des abonnements.</li>
+      <li><strong>Votre fournisseur de calendrier :</strong> synchronisation des événements au moyen du compte configuré sur votre appareil.</li>
+      <li><strong>Votre fournisseur de courriel :</strong> si vous nous contactez par courriel, votre message est traité par les services de messagerie qui participent à son envoi et à sa réception.</li>
+    </ul>
+    <p>Nous identifierons dans la présente politique tout fournisseur de services supplémentaire qui serait ajouté et qui traiterait des renseignements personnels pour notre compte. Nous ne prétendons pas que les fournisseurs Apple ou de calendrier sont assujettis à la présente politique lorsqu'ils traitent des renseignements selon leurs propres conditions.</p>
+  </section>
+
+  <section id="s7">
+    <h2>8. Conservation et sécurité</h2>
+    <p>Nous cherchons à conserver les renseignements personnels uniquement pendant la durée nécessaire aux fins pour lesquelles ils ont été recueillis, ou pendant la durée exigée par la loi applicable.</p>
+    <p>Dans la mise en œuvre examinée, le transfert temporaire chiffré a une durée maximale acceptée de 24 heures. D'autres renseignements, notamment les préférences de l'appareil, les compteurs d'utilisation, les événements du calendrier, les dossiers de transaction Apple et les communications de soutien, peuvent être soumis à des modalités de conservation différentes.</p>
+    <p>Les événements que vous enregistrez sont conservés dans le compte de calendrier que vous utilisez et sont soumis aux pratiques de conservation et de suppression de ce fournisseur. Supprimer un événement de FARAJENDA n'équivaut pas nécessairement à le supprimer de votre calendrier.</p>
+    <p>Nous utilisons les mesures de protection techniques présentes dans l'application, notamment le chiffrement du transfert temporaire et la protection de la clé dans le trousseau. Aucune méthode de stockage ou de transmission électronique ne peut être garantie comme étant totalement sécurisée.</p>
+  </section>
+
+  <section id="s8">
+    <h2>9. Vos droits en matière de confidentialité</h2>
+    <p>Sous réserve du droit applicable, vous pouvez avoir le droit de demander l'accès aux renseignements personnels détenus à votre sujet, d'en demander la rectification, de poser des questions sur leur traitement ou de retirer votre consentement lorsque celui-ci constitue le fondement juridique du traitement.</p>
+    <p>Pour présenter une demande ou soulever une préoccupation, écrivez à <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a>. Nous pourrions devoir vérifier votre identité avant de répondre.</p>
+    <p>Certains renseignements peuvent être détenus par Apple ou votre fournisseur de calendrier plutôt que par AppToStartup. Les demandes concernant les renseignements détenus indépendamment par ces fournisseurs peuvent devoir leur être adressées directement.</p>
+    <p>Si vous résidez au Québec, vous pouvez également bénéficier des droits prévus par les lois québécoises applicables en matière de protection des renseignements personnels, notamment le droit de déposer une plainte auprès de la Commission d'accès à l'information du Québec.</p>
+  </section>
+
+  <section id="s9">
+    <h2>10. Enfants et âge</h2>
+    <p>FARAJENDA est destiné aux personnes âgées de 14 ans ou plus. Les personnes de moins de 14 ans ne sont pas autorisées à utiliser l'application.</p>
+    <p>Nous n'autorisons pas sciemment les personnes de moins de 14 ans à utiliser FARAJENDA et ne recueillons pas sciemment leurs renseignements personnels par l'intermédiaire de l'application. Si nous apprenons qu'une personne de moins de 14 ans a utilisé l'application ou fourni des renseignements personnels, veuillez communiquer avec nous afin que nous puissions prendre les mesures appropriées.</p>
+    <p></p>
+  </section>
+
+  <section id="s10">
+    <h2>11. Modifications et coordonnées</h2>
+    <p>Nous pouvons mettre à jour la présente politique lorsque l'application, ses services ou les exigences légales applicables changent. La version révisée sera publiée sur cette page avec une nouvelle date de mise à jour.</p>
+    <p>Pour toute question, demande ou plainte relative à la confidentialité :</p>
+    <p><strong>AppToStartup — Responsable de la confidentialité de FARAJENDA</strong><br>
+    <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a></p>
+  </section>
+
+  <p><a href="/fr/">← Accueil AppToStartup</a></p>
+  <p><a href="/farajenda/fr/conditions/">Conditions d'utilisation de FARAJENDA</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footbottom">
+    <span>© <span data-year></span> AppToStartup · FARAJENDA</span>
+    <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
