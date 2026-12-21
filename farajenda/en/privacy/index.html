@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FARAJENDA — Privacy Policy</title>
+  <meta name="description" content="Learn how FARAJENDA handles appointment information, device storage, calendar permissions and privacy.">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="/">APPTO<span style="color:#70e3d8">STARTUP</span></a>
+  <div class="navright">
+    <a class="lang" href="/farajenda/fr/confidentialite/">FR</a>
+    <a class="btn" href="mailto:yfaraj@hotmail.co.uk">Contact ↗</a>
+  </div>
+</header>
+
+<main class="wrap legal">
+  <div class="eyebrow">FARAJENDA · PRIVACY / CONFIDENTIALITÉ</div>
+  <h1>Privacy Policy</h1>
+  <p>This Privacy Policy explains how AppToStartup handles personal information when you use FARAJENDA, a mobile application designed to help you turn appointment information you choose to share into calendar events.</p>
+  <div class="meta">Last updated: December 17, 2026</div>
+
+  <div class="warning">
+    This policy describes the current implementation reviewed during development. Some details, including the final release configuration, Apple's disclosures and any future service integrations, must be verified before public release. Features may change, and this policy will be updated when necessary.
+  </div>
+
+  <nav class="toc">
+    <strong>On this page</strong>
+    <a href="#s0">Who is responsible?</a>
+    <a href="#s1">Information handled</a>
+    <a href="#s2">How information is processed</a>
+    <a href="#s3">Temporary encrypted handoff</a>
+    <a href="#s4">Calendar access and information</a>
+    <a href="#s5">Apple subscriptions</a>
+    <a href="#s6">Disclosure and service providers</a>
+    <a href="#s7">Retention and security</a>
+    <a href="#s8">Your privacy rights</a>
+    <a href="#s9">Children and age</a>
+    <a href="#s10">Changes and contact</a>
+  </nav>
+
+  <section id="s0">
+    <h2>1. Who is responsible?</h2>
+    <p><strong>Organization responsible:</strong> AppToStartup, the operator of FARAJENDA.</p>
+    <p><strong>Person responsible for the protection of personal information:</strong> AppToStartup's designated privacy contact.</p>
+    <p><strong>Privacy contact:</strong> <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a></p>
+    <p>For questions, access requests, correction requests or privacy complaints, contact us using the email address above.</p>
+  </section>
+
+  <section id="s1">
+    <h2>2. Information FARAJENDA handles</h2>
+    <p>Depending on how you use the application, FARAJENDA may handle:</p>
+    <ul>
+      <li><strong>Shared appointment content:</strong> text or information you deliberately share with FARAJENDA through the iOS sharing interface.</li>
+      <li><strong>Appointment details:</strong> information extracted from shared content or entered or edited by you, such as an appointment title, date, time, duration and location.</li>
+      <li><strong>Calendar information:</strong> information needed to check existing events when you grant full calendar access, or to create an event when you grant the required write permission.</li>
+      <li><strong>App preferences and usage counters:</strong> certain settings and local usage information used to operate application features, including free-extraction usage tracking.</li>
+      <li><strong>Purchase information:</strong> subscription product and transaction information handled through Apple's in-app purchase system.</li>
+      <li><strong>Support correspondence:</strong> information you choose to include when contacting us.</li>
+    </ul>
+    <p>Appointment content can reveal personal or sensitive circumstances, such as health appointments, work commitments or personal locations. Share only information you want the application to process.</p>
+  </section>
+
+  <section id="s2">
+    <h2>3. How information is processed</h2>
+    <p>FARAJENDA is designed around on-device appointment processing. Its current implementation includes local extraction and parsing components and does not require a FARAJENDA user account or subscription backend.</p>
+    <p>Our review of the Phase 40 source code did not identify ordinary application networking calls such as URLSession or URLRequest in the searched Swift files. This is not a guarantee that no information can ever be transmitted by iOS, Apple services, calendar providers, future integrations or components not covered by that review.</p>
+    <p>We will update this policy if the application begins sending appointment content or other personal information to an external server or service for processing.</p>
+  </section>
+
+  <section id="s3">
+    <h2>4. Temporary encrypted handoff</h2>
+    <p>When you share content from another application, FARAJENDA may temporarily transfer it between its Share Extension and its main application using an Apple App Group container.</p>
+    <p>The reviewed implementation:</p>
+    <ul>
+      <li>Encrypts the temporary handoff content using AES-256-GCM.</li>
+      <li>Stores the encryption key in Apple's Keychain with device-only accessibility while the device is unlocked.</li>
+      <li>Writes encrypted content to the shared container rather than storing the handoff text there in plaintext.</li>
+      <li>Limits the pending handoff's accepted age to 24 hours.</li>
+      <li>Removes the pending handoff after completion or explicit dismissal, and cleans up expired or abandoned files.</li>
+    </ul>
+    <p>This temporary handoff is intended to preserve work if the app or extension is interrupted. It does not mean that every item of information handled by the application is stored or retained in the same way.</p>
+  </section>
+
+  <section id="s4">
+    <h2>5. Calendar access and information</h2>
+    <p>FARAJENDA uses Apple's EventKit framework to interact with the calendar on your device.</p>
+    <p><strong>Full Calendar access</strong> may be requested when a feature needs to inspect existing events, including duplicate detection. Existing calendar information is used for the relevant on-device calendar operation.</p>
+    <p><strong>Write-only access</strong> may be sufficient to add an event on supported iOS versions, but it does not provide the same ability to inspect existing events or perform duplicate checks.</p>
+    <p>You can decide whether to grant permission. If permission is unavailable or denied, certain calendar features may not work until you change the permission in your device settings.</p>
+    <p>When publishing an event, the reviewed calendar publishing component permits a user-reviewed title and an optional user-reviewed location. It explicitly leaves the Calendar notes and URL fields empty. You can review and edit the information before confirming an event.</p>
+    <p>After an event is saved, the calendar account configured on your device may synchronize it with its provider, such as Apple, Google or Microsoft. That provider's privacy terms and practices apply to information it receives.</p>
+  </section>
+
+  <section id="s5">
+    <h2>6. Apple subscriptions and purchases</h2>
+    <p>FARAJENDA uses Apple's StoreKit 2 framework for its monthly and annual subscription products.</p>
+    <p>Apple processes purchases, transaction verification, subscription status and purchase restoration through its services. Subscription management is also handled through Apple.</p>
+    <p>AppToStartup does not operate a separate FARAJENDA subscription account or subscription backend in the reviewed implementation. We do not receive or store your Apple Account password or full payment-card details through the subscription code reviewed.</p>
+    <p>Apple's handling of purchase and payment information is governed by Apple's own privacy policy and terms. Subscription prices, renewal periods and cancellation conditions are presented through Apple's purchase interface and applicable App Store terms.</p>
+  </section>
+
+  <section id="s6">
+    <h2>7. Disclosure and service providers</h2>
+    <p>AppToStartup does not sell personal information.</p>
+    <p>Information may be handled by third parties where necessary for services you use or authorize, including:</p>
+    <ul>
+      <li><strong>Apple:</strong> iOS functionality, Keychain, calendar permissions, StoreKit purchases and subscription management.</li>
+      <li><strong>Your calendar provider:</strong> synchronization of events through the calendar account configured on your device.</li>
+      <li><strong>Email provider:</strong> if you contact us by email, your message is handled by the email services involved in sending and receiving it.</li>
+    </ul>
+    <p>We will identify additional service providers in this policy if they are introduced and process personal information on our behalf. We do not claim that Apple or calendar providers are subject to this policy when they process information under their own terms.</p>
+  </section>
+
+  <section id="s7">
+    <h2>8. Retention and security</h2>
+    <p>We aim to retain personal information only for as long as necessary for the purposes for which it was collected, or as required by applicable law.</p>
+    <p>The temporary encrypted handoff has a maximum accepted age of 24 hours in the reviewed implementation. Other information, including device preferences, usage counters, calendar events, Apple transaction records and support correspondence, may be subject to different storage and retention arrangements.</p>
+    <p>Calendar events saved by you are held in the calendar account you use and are subject to that provider's retention and deletion practices. Removing an event from FARAJENDA is not necessarily the same as removing it from your calendar.</p>
+    <p>We use technical safeguards present in the application, including encrypted temporary handoff storage and Keychain-protected key storage. No method of electronic storage or transmission can be guaranteed to be completely secure.</p>
+  </section>
+
+  <section id="s8">
+    <h2>9. Your privacy rights</h2>
+    <p>Depending on applicable law, you may have the right to request access to personal information held about you, request correction of inaccurate information, ask questions about how information is handled, or withdraw consent where consent is the legal basis for processing.</p>
+    <p>To make a request or raise a concern, contact <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a>. We may need to verify your identity before responding.</p>
+    <p>Some information may be held by Apple or your calendar provider rather than by AppToStartup. Requests concerning information held independently by those providers may need to be directed to them.</p>
+    <p>If you are in Québec, you may also have rights under Québec's applicable privacy legislation, including the right to make a complaint to the Commission d'accès à l'information du Québec.</p>
+  </section>
+
+  <section id="s9">
+    <h2>10. Children and age</h2>
+    <p>FARAJENDA is intended for users aged 14 or older. Persons under 14 are not permitted to use the application.</p>
+    <p>We do not knowingly permit persons under 14 to use FARAJENDA or knowingly collect their personal information through the application. If we become aware that a person under 14 has used the application or provided personal information, please contact us so that we can take appropriate steps.</p>
+    <p></p>
+  </section>
+
+  <section id="s10">
+    <h2>11. Changes and contact</h2>
+    <p>We may update this Privacy Policy when the application, its services or applicable legal requirements change. The revised version will be published on this page with an updated date.</p>
+    <p>For privacy questions, requests or complaints:</p>
+    <p><strong>AppToStartup — FARAJENDA Privacy Contact</strong><br>
+    <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a></p>
+  </section>
+
+  <p><a href="/">← AppToStartup home</a></p>
+  <p><a href="/farajenda/en/terms/">FARAJENDA Terms of Use</a></p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footbottom">
+    <span>© <span data-year></span> AppToStartup · FARAJENDA</span>
+    <a href="mailto:yfaraj@hotmail.co.uk">yfaraj@hotmail.co.uk</a>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
